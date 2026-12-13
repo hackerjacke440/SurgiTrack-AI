@@ -1,0 +1,33 @@
+# SurgiTrack AI - dataset configuration (used by the converter and scripts)
+
+raw_dir: datasets/raw                    # where you extract CholecTrack20
+processed_dir: datasets/processed/yolo   # YOLO-format output
+
+# Order defines the YOLO class ids 0..6
+classes:
+  - grasper
+  - bipolar
+  - hook
+  - scissors
+  - clipper
+  - irrigator
+  - specimen_bag
+
+# If the JSON stores integer category ids, subtract this to get 0-based ids.
+# Run scripts/inspect_dataset.py first and check the "raw class values" it prints.
+category_id_offset: 0
+
+# Bounding box layout in the JSON: xywh (x, y, width, height) or xyxy
+bbox_format: xywh
+# true / false / auto (auto = values all <= 1.0 means normalized)
+bbox_normalized: auto
+
+# Split assignment. By default the split is inferred from folder names
+# (train / val / test in the path). Or list video names explicitly:
+splits:
+  train: []
+  val: []
+  test: []
+
+# Image extensions to index
+image_extensions: [.png, .jpg, .jpeg]
