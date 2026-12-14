@@ -99,9 +99,18 @@ def load_video_annotations(path, category_id_offset: int = 0) -> pd.DataFrame:
             if k in o and not isinstance(o[k], (dict, list)):
                 raw = o[k]
                 break
-        cid, cname = normalize_class(raw, category_id_offset)
-        if cid is None and raw in cat_map:
-            cid, cname = normalize_class(cat_map[raw])
+
+        # Prefer the dataset's explicit category ID -> name mapping.
+        mapped_name = cat_map.get(raw)
+        numeric_raw = _as_int(raw)
+
+        if mapped_name is None and numeric_raw is not None:
+            mapped_name = cat_map.get(numeric_raw)
+
+        if mapped_name is not None:
+            cid, cname = normalize_class(mapped_name)
+        else:
+            cid, cname = normalize_class(raw, category_id_offset)
         tid = None
         for k in TRACK_KEYS:
             if k in o and not isinstance(o[k], (dict, list)):
